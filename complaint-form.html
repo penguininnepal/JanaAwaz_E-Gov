@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File a Complaint - Nepal E-Governance Portal</title>
+    <style>
+        :root {
+            --primary-color: #DC143C; /* Nepal flag red */
+            --secondary-color: #003893; /* Nepal flag blue */
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Page Title */
+        .page-title {
+            background-color: var(--light-color);
+            padding: 30px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .page-title h2 {
+            color: var(--secondary-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .page-title p {
+            color: var(--gray-color);
+            max-width: 700px;
+        }
+        
+        /* Complaint Form Section */
+        .form-section {
+            padding: 50px 0;
+        }
+        
+        .complaint-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .form-header h3 {
+            color: var(--secondary-color);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .form-header p {
+            color: var(--gray-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .form-col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .required::after {
+            content: '*';
+            color: var(--primary-color);
+            margin-left: 4px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.1);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .help-text {
+            display: block;
+            font-size: 14px;
+            color: var(--gray-color);
+            margin-top: 5px;
+        }
+        
+        .form-buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #b01030;
+        }
+        
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: var(--dark-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #dde2e6;
+        }
+        
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-upload-label {
+            display: block;
+            padding: 10px 15px;
+            background-color: #f8f9fa;
+            border: 1px dashed #ced4da;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload-label:hover {
+            background-color: #e9ecef;
+        }
+        
+        .file-upload input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-name {
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--secondary-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            .form-col {
+                flex: 1 0 100%;
+                margin-bottom: 15px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .form-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Success Message */
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        /* Error Message */
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <script src="complaint_form.js"></script>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="img\Emblem_of_Nepal_(alternative).svg.png" alt="Nepal Government Logo">
+                <div class="logo-text">
+                    <h1>Jana Awaz</h1>
+                    <p>E-Governance Complaint Portal</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>   
+                    <li><a href="complaint-form.html">File Complaint</a></li>
+                    <li><a href="Public-Complaint.html">Public Complaints</a></li>
+                    <li><a href="Aboutus.html">About Us</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h2>File a Complaint</h2>
+            <p>Use this form to submit your complaint or grievance to the appropriate government department.</p>
+        </div>
+    </section>
+
+    <!-- Complaint Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <form class="complaint-form" id="complaintForm">
+                <div class="form-header">
+                    <h3>Complaint Submission Form</h3>
+                    <p>Please fill out all required fields marked with an asterisk (*)</p>
+                </div>
+                
+                <div class="success-message" id="successMessage">
+                    Your complaint has been submitted successfully! Your complaint ID is: <span id="complaintId"></span>
+                </div>
+                
+                <div class="error-message" id="errorMessage">
+                    Please fill out all required fields correctly.
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="name" class="required">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="citizenship" class="required">Citizenship Number</label>
+                            <input type="text" id="citizenship" name="citizenship" required>
+                            <span class="help-text">Format: 123-456-78901</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="contact" class="required">Contact Number</label>
+                            <input type="tel" id="contact" name="contact" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="email" class="required">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="province" class="required">Province</label>
+                            <select id="province" name="province" required>
+                                <option value="">Select Province</option>
+                                <option value="province1">Province 1</option>
+                                <option value="madhesh">Madhesh Province</option>
+                                <option value="bagmati">Bagmati Province</option>
+                                <option value="gandaki">Gandaki Province</option>
+                                <option value="lumbini">Lumbini Province</option>
+                                <option value="karnali">Karnali Province</option>
+                                <option value="sudurpaschim">Sudurpashchim Province</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="district" class="required">District</label>
+                            <select id="district" name="district" required>
+                                <option value="">Select District</option>
+                                <!-- Districts will be populated based on province selection -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="local" class="required">Local Level</label>
+                            <input type="text" id="local" name="local" required>
+                            <span class="help-text">Municipality/Rural Municipality</span>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="ward" class="required">Ward No.</label>
+                            <input type="number" id="ward" name="ward" min="1" max="33" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="department" class="required">Department</label>
+                            <select id="department" name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="education">Department of Education</option>
+                                <option value="health">Department of Health and Population</option>
+                                <option value="infrastructure">Department of Infrastructure & Development</option>
+                                <option value="agriculture">Department of Agriculture and Livestock Development</option>
+                                <option value="water-resources">Department of Water Supply and Sewerage</option>
+                                <option value="electricity">Department of Electricity Authority</option>
+                                <option value="transport">Department of Transport Management</option>
+                                <option value="security">Department of Security</option>
+                                <option value="finance">Department of Finance Management</option>
+                                <option value="environment">Environment</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="subject" class="required">Subject of Complaint</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="complaint" class="required">Complaint Details</label>
+                    <textarea id="complaint" name="complaint" required></textarea>
+                    <span class="help-text">Please provide as much detail as possible</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="file">Supporting Document (PDF only)</label>
+                    <div class="file-upload">
+                        <label for="file" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i> Choose a file
+                        </label>
+                        <input type="file" id="file" name="file" accept=".pdf">
+                    </div>
+                    <div id="file-name" class="file-name"></div>
+                    <span class="help-text">Upload any supporting documents (max 5MB)</span>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </div>
+        
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="Aboutus.html">About Us</a></li>
+                        <li><a href="complaint-form.html">File Complaint</a></li>
+                        <li><a href="Contact.html">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Government Links</h3>
+                    <ul>
+                        <li><a href="https://www.opmcm.gov.np/en/">Prime Minister's Office</a></li>
+                        <li><a href="https://www.moha.gov.np/en">Ministry of Home Affairs</a></li>
+                        <li><a href="https://mocit.gov.np">Ministry of Communication</a></li>
+                        <li><a href="https://www.nepalpolice.gov.np">Nepal Police</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Singhadurbar, Kathmandu</li>
+                        <li>Phone: 01-4211000</li>
+                        <li>Email: info@nepalcomplaint.gov.np</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Government of Nepal. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+    </script>
+</body>
+</html>

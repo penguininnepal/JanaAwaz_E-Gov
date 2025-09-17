@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Complaints - Nepal E-Governance Portal</title>
+    <style>
+        :root {
+            --primary-color: #DC143C; /* Nepal flag red */
+            --secondary-color: #003893; /* Nepal flag blue */
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --border-color: #dee2e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Page Title */
+        .page-title {
+            background-color: var(--light-color);
+            padding: 30px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .page-title h2 {
+            color: var(--secondary-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .page-title p {
+            color: var(--gray-color);
+            max-width: 700px;
+        }
+        
+        /* Complaints Section */
+        .complaints-section {
+            padding: 50px 0;
+        }
+        
+        .complaints-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #b01030;
+        }
+        
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: var(--dark-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #dde2e6;
+        }
+        
+        /* Complaint Cards */
+        .complaint-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .complaint-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .complaint-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .complaint-id {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .complaint-date {
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+        
+        .complaint-subject {
+            font-size: 18px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .complaint-summary {
+            color: var(--gray-color);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .complaint-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+        
+        .meta-label {
+            color: var(--gray-color);
+        }
+        
+        .meta-value {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .complaint-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .complaint-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-inprogress {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-resolved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .view-btn {
+            padding: 8px 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        
+        .view-btn:hover {
+            background-color: #002970;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 5px;
+        }
+        
+        .pagination button {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pagination button:hover:not(.active) {
+            background-color: #f5f5f5;
+        }
+        
+        .pagination button.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 0;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: modalFade 0.3s ease-in-out;
+        }
+        
+        @keyframes modalFade {
+            from {opacity: 0; transform: translateY(-30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid var(--border-color);
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+        
+        /* Detail View */
+        .complaint-detail {
+            padding: 15px 0;
+        }
+        
+        .detail-section {
+            margin-bottom: 25px;
+        }
+        
+        .detail-header {
+            font-size: 18px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .detail-content {
+            padding: 0 15px;
+        }
+        
+        .detail-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            flex: 0 0 200px;
+            font-weight: 500;
+            color: var(--gray-color);
+        }
+        
+        .detail-value {
+            flex: 1;
+            color: var(--dark-color);
+        }
+        
+        .status-timeline {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .timeline-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .timeline-point {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--gray-color);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .timeline-point.active {
+            background-color: var(--primary-color);
+        }
+        
+        .timeline-label {
+            display: block;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--gray-color);
+            z-index: 0;
+        }
+        
+        .timeline-progress {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            z-index: 0;
+        }
+        
+        .download-btn {
+            padding: 8px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: #b01030;
+        }
+        
+        /* No Results */
+        .no-results {
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .no-results img {
+            display: block;
+            margin: 0 auto 20px;
+            width: 150px;
+        }
+        
+        .no-results h3 {
+            font-size: 24px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .no-results p {
+            color: var(--gray-color);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (min-width: 768px) {
+            .complaint-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            .filter-group {
+                flex: 1 0 100%;
+            }
+            
+            .filter-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .complaint-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 20px auto;
+            }
+            
+            .detail-label {
+                flex: 0 0 100%;
+                margin-bottom: 5px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .filter-buttons {
+                flex-direction: column;
+            }
+            
+            .filter-buttons button {
+                width: 100%;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="img\Emblem_of_Nepal_(alternative).svg.png" alt="Nepal Government Logo">
+                <div class="logo-text">
+                    <h1>Jana Awaz</h1>
+                    <p>E-Governance Complaint Portal</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="complaint-form.html">File Complaint</a></li>
+                    <li><a href="Public-Complaint.html">Public Complaints</a></li>
+                    <li><a href="Aboutus.html">About Us</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h2>Public Complaints - LET THE VOICE BE HEARD</h2>
+            <p>View and track complaints submitted by citizens. Filter by various criteria to find specific complaints.</p>
+        </div>
+    </section>
+
+    <!-- Complaints Section -->
+    <section class="complaints-section">
+        <div class="container">
+            <div class="complaints-container">
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="filter-department">Department</label>
+                        <select id="filter-department">
+                            <option value="">Select Department</option>
+                                <option value="education">Department of Education</option>
+                                <option value="health">Department of Health and Population</option>
+                                <option value="infrastructure">Department of Infrastructure & Development</option>
+                                <option value="agriculture">Department of Agriculture and Livestock Development</option>
+                                <option value="water-resources">Department of Water Supply and Sewerage</option>
+                                <option value="electricity">Department of Electricity Authority</option>
+                                <option value="transport">Department of Transport Management</option>
+                                <option value="security">Department of Security</option>
+                                <option value="finance">Department of Finance Management</option>
+                                <option value="environment">Environment</option>
+                                <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-province">Province</label>
+                        <select id="filter-province">
+                            <option value="">All Provinces</option>
+                            <option value="province1">Province 1</option>
+                            <option value="madhesh">Madhesh Province</option>
+                            <option value="bagmati">Bagmati Province</option>
+                            <option value="gandaki">Gandaki Province</option>
+                            <option value="lumbini">Lumbini Province</option>
+                            <option value="karnali">Karnali Province</option>
+                            <option value="sudurpaschim">Sudurpashchim Province</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-status">Status</label>
+                        <select id="filter-status">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="inprogress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-search">Search</label>
+                        <input type="text" id="filter-search" placeholder="Search by ID, subject or keyword">
+                    </div>
+                    <div class="filter-buttons">
+                        <button id="apply-filters" class="btn btn-primary">Apply Filters</button>
+                        <button id="clear-filters" class="btn btn-secondary">Clear Filters</button>
+                    </div>
+                </div>
+
+                <!-- Complaints List -->
+                <div class="complaint-list" id="complaint-list">
+                    <!-- Complaints will be loaded from localStorage -->
+                </div>
+
+                <!-- No Results -->
+                <div class="no-results" id="no-results" style="display: none;">
+                    <img src="/api/placeholder/150/150" alt="No results">
+                    <h3>No Complaints Found</h3>
+                    <p>There are no complaints matching your search criteria. Try adjusting your filters or search terms.</p>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination buttons will be generated dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="complaint-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Complaint Details</h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Complaint details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="close-modal-btn">Close</button>
+                <button class="download-btn" id="download-pdf">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="Aboutus.html">About Us</a></li>
+                        <li><a href="complaint-form.html">File Complaint</a></li>
+                        <li><a href="public-complaints.html">Public Complaints</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Government Links</h3>
+                    <ul>
+                        <li><a href="https://www.opmcm.gov.np/en/">Prime Minister's Office</a></li>
+                        <li><a href="https://www.moha.gov.np/en">Ministry of Home Affairs</a></li>
+                        <li><a href="https://mocit.gov.np">Ministry of Communication</a></li>
+                        <li><a href="https://www.nepalpolice.gov.np">Nepal Police</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Singhadurbar, Kathmandu</li>
+                        <li>Phone: 01-4211000</li>
+                        <li>Email: info@nepalcomplaint.gov.np</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Government of Nepal. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const complaintList = document.getElementById('complaint-list');
+            const noResults = document.getElementById('no-results');
+            const pagination = document.getElementById('pagination');
+            const filterDepartment = document.getElementById('filter-department');
+            const filterProvince = document.getElementById('filter-province');
+            const filterStatus = document.getElementById('filter-status');
+            const filterSearch = document.getElementById('filter-search');
+            const applyFiltersBtn = document.getElementById('apply-filters');
+            const clearFiltersBtn = document.getElementById('clear-filters');
+            const modal = document.getElementById('complaint-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const closeModalBtn = document.getElementById('close-modal');
+            const closeModalFooterBtn = document.getElementById('close-modal-btn');
+            const downloadPdfBtn = document.getElementById('download-pdf');
+            
+            // Variables
+            const itemsPerPage = 6;
+            let currentPage = 1;
+            let filteredComplaints = [];
+            let currentFilters = {
+                department: '',
+                province: '',
+                status: '',
+                search: ''
+            };
+            
+            // Initial load
+            loadComplaints();
+            
+            // Event Listeners
+            applyFiltersBtn.addEventListener('click', applyFilters);
+            clearFiltersBtn.addEventListener('click', clearFilters);
+            closeModalBtn.addEventListener('click', closeModal);
+            closeModalFooterBtn.addEventListener('click', closeModal);
+            downloadPdfBtn.addEventListener('click', downloadPdf);
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target == modal) {
+                    closeModal();
+                }
+            });
+            
+            // Functions
+            function loadComplaints() {
+                // Get complaints from localStorage or use sample data if none exist
+                let complaints = JSON.parse(localStorage.getItem('complaints')) || [];
+                
+                if (complaints.length === 0) {
+                    // Sample data if no complaints exist
+                    complaints = [
+                        {
+                            id: "C20250418-0001",
+                            name: "Ram Sharma",
+                            citizenship: "123-456-78901",
+                            contact: "9841234567",
+                            email: "ram.sharma@example.com",
+                            province: "Gandaki Province",
+                            district: "Kaski",
+                            local: "Pokhara Metropolitan City",
+                            ward: "5",
+                            department: "Infrastructure",
+                            subject: "Road Maintenance Required in Pokhara",
+                            complaint: "The road in Ward 5, Pokhara Metropolitan City has many potholes causing accidents and vehicle damage. This issue has persisted for months and requires immediate attention. Several vehicles have been damaged due to these road conditions.",
+                            date: "April 18, 2025",
+                            status: "pending",
+                            summary: "The road in Ward 5, Pokhara has many potholes causing accidents and vehicle damage."
+                        },
+                        {
+                            id: "C20250415-0002",
+                            name: "Sita Thapa",
+                            citizenship: "234-567-89012",
+                            contact: "9852345678",
+                            email: "sita.thapa@example.com",
+                            province: "Bagmati Province",
+                            district: "Bhaktapur",
+                            local: "Bhaktapur Municipality",
+                            ward: "3",
+                            department: "Water Resources",
+                            subject: "Irregular Water Supply in Bhaktapur",
+                            complaint: "Ward 3 residents are facing irregular water supply for the past two weeks. We have to fetch water from far away which is especially difficult for elderly residents. This situation is causing significant hardship.",
+                            date: "April 15, 2025",
+                            status: "inprogress",
+                            summary: "Ward 3 residents are facing irregular water supply for the past two weeks."
+                        },
+                        {
+                            id: "C20250410-0003",
+                            name: "Hari Bahadur",
+                            citizenship: "345-678-90123",
+                            contact: "9863456789",
+                            email: "hari.bahadur@example.com",
+                            province: "Bagmati Province",
+                            district: "Lalitpur",
+                            local: "Lalitpur Metropolitan City",
+                            ward: "8",
+                            department: "Electricity Authority",
+                            subject: "Electricity Issues in Lalitpur",
+                            complaint: "Frequent power cuts in Ward 8, Lalitpur area without prior notice. This has been happening for the past month and is affecting businesses and households alike. We need a proper schedule for load shedding if it's unavoidable.",
+                            date: "April 10, 2025",
+                            status: "resolved",
+                            summary: "Frequent power cuts in Ward 8, Lalitpur area without prior notice."
+                        },
+                        {
+                            id: "C20250405-0004",
+                            name: "Gita Poudel",
+                            citizenship: "456-789-01234",
+                            contact: "9874567890",
+                            email: "gita.poudel@example.com",
+                            province: "Lumbini Province",
+                            district: "Rupandehi",
+                            local: "Butwal Sub-Metropolitan City",
+                            ward: "12",
+                            department: "Health",
+                            subject: "Inadequate Health Services in Butwal",
+                            complaint: "The local health post in Ward 12 lacks basic medicines and trained staff. Patients are being referred to distant hospitals for even minor treatments, which is troublesome for locals, especially during emergencies.",
+                            date: "April 5, 2025",
+                            status: "pending",
+                            summary: "The local health post in Ward 12 lacks basic medicines and trained staff."
+                        },
+                        {
+                            id: "C20250401-0005",
+                            name: "Bishnu Gurung",
+                            citizenship: "567-890-12345",
+                            contact: "9885678901",
+                            <!-- Completing the JavaScript section that was cut off -->
+                            email: "bishnu.gurung@example.com",
+                            province: "Sudurpashchim Province",
+                            district: "Kailali",
+                            local: "Dhangadhi Sub-Metropolitan City",
+                            ward: "6",
+                            department: "Education",
+                            subject: "School Building in Poor Condition",
+                            complaint: "The government school building in Ward 6 is in a dangerous condition. The roof leaks during rain and walls have cracks. This is putting students' safety at risk. Several complaints to local authorities have gone unheard.",
+                            date: "April 1, 2025",
+                            status: "inprogress",
+                            summary: "The government school building in Ward 6 is in a dangerous condition."
+                        },
+                        {
+                            id: "C20250325-0006",
+                            name: "Prakash Shrestha",
+                            citizenship: "678-901-23456",
+                            contact: "9896789012",
+                            email: "prakash.shrestha@example.com",
+                            province: "Province 1",
+                            district: "Jhapa",
+                            local: "Birtamod Municipality",
+                            ward: "4",
+                            department: "Security",
+                            subject: "Increase in Theft Cases",
+                            complaint: "There has been an alarming increase in theft cases in our area over the past two months. Despite multiple reports, police patrolling has not increased. Residents are feeling unsafe, especially at night.",
+                            date: "March 25, 2025",
+                            status: "pending",
+                            summary: "There has been an alarming increase in theft cases in our area over the past two months."
+                        },
+                        {
+                            id: "C20250320-0007",
+                            name: "Sarita K.C.",
+                            citizenship: "789-012-34567",
+                            contact: "9807890123",
+                            email: "sarita.kc@example.com",
+                            province: "Madhesh Province",
+                            district: "Sarlahi",
+                            local: "Lalbandi Municipality",
+                            ward: "9",
+                            department: "Agriculture",
+                            subject: "Lack of Irrigation Facilities",
+                            complaint: "Farmers in Ward 9 are struggling due to inadequate irrigation facilities. The canal promised by authorities last year has not been constructed yet. This is severely affecting crop production and local livelihoods.",
+                            date: "March 20, 2025",
+                            status: "inprogress",
+                            summary: "Farmers in Ward 9 are struggling due to inadequate irrigation facilities."
+                        },
+                        {
+                            id: "C20250315-0008",
+                            name: "Rajesh Tamang",
+                            citizenship: "890-123-45678",
+                            contact: "9818901234",
+                            email: "rajesh.tamang@example.com",
+                            province: "Karnali Province",
+                            district: "Jumla",
+                            local: "Chandannath Municipality",
+                            ward: "2",
+                            department: "Finance",
+                            subject: "Delay in Social Security Allowance",
+                            complaint: "Senior citizens in Ward 2 have not received their social security allowance for the past three months. Many elderly people depend solely on this allowance for their daily needs. This delay is causing significant hardship.",
+                            date: "March 15, 2025",
+                            status: "resolved",
+                            summary: "Senior citizens in Ward 2 have not received their social security allowance for the past three months."
+                        }
+                    ];
+                    
+                    // Save to localStorage
+                    localStorage.setItem('complaints', JSON.stringify(complaints));
+                }
+                
+                // Apply initial filters
+                applyFilters();
+            }
+            
+            function applyFilters() {
+                // Get filter values
+                currentFilters = {
+                    department: filterDepartment.value,
+                    province: filterProvince.value,
+                    status: filterStatus.value,
+                    search: filterSearch.value.toLowerCase()
+                };
+                
+                // Get all complaints
+                const complaints = JSON.parse(localStorage.getItem('complaints')) || [];
+                
+                // Filter complaints
+                filteredComplaints = complaints.filter(complaint => {
+                    // Department filter
+                    if (currentFilters.department && !complaint.department.toLowerCase().includes(currentFilters.department.toLowerCase())) {
+                        return false;
+                    }
+                    
+                    // Province filter
+                    if (currentFilters.province && !complaint.province.toLowerCase().includes(currentFilters.province.toLowerCase())) {
+                        return false;
+                    }
+                    
+                    // Status filter
+                    if (currentFilters.status && complaint.status !== currentFilters.status) {
+                        return false;
+                    }
+                    
+                    // Search filter
+                    if (currentFilters.search) {
+                        const searchFields = [
+                            complaint.id,
+                            complaint.subject,
+                            complaint.complaint,
+                            complaint.summary
+                        ].map(field => field ? field.toLowerCase() : '');
+                        
+                        return searchFields.some(field => field.includes(currentFilters.search));
+                    }
+                    
+                    return true;
+                });
+                
+                // Reset to first page
+                currentPage = 1;
+                
+                // Display complaints
+                displayComplaints();
+                displayPagination();
+            }
+            
+            function clearFilters() {
+                // Reset filter inputs
+                filterDepartment.value = '';
+                filterProvince.value = '';
+                filterStatus.value = '';
+                filterSearch.value = '';
+                
+                // Apply filters (which will now use empty values)
+                applyFilters();
+            }
+            
+            function displayComplaints() {
+                // Clear current list
+                complaintList.innerHTML = '';
+                
+                // Calculate pagination indexes
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const displayedComplaints = filteredComplaints.slice(startIndex, endIndex);
+                
+                // Show or hide no results message
+                if (displayedComplaints.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                    
+                    // Create complaint cards
+                    displayedComplaints.forEach(complaint => {
+                        complaintList.appendChild(createComplaintCard(complaint));
+                    });
+                }
+            }
+            
+            function createComplaintCard(complaint) {
+                const card = document.createElement('div');
+                card.className = 'complaint-card';
+                
+                let statusClass = '';
+                switch(complaint.status) {
+                    case 'pending':
+                        statusClass = 'status-pending';
+                        break;
+                    case 'inprogress':
+                        statusClass = 'status-inprogress';
+                        break;
+                    case 'resolved':
+                        statusClass = 'status-resolved';
+                        break;
+                }
+                
+                // Format status text
+                let statusText = complaint.status;
+                if (statusText === 'inprogress') {
+                    statusText = 'In Progress';
+                } else {
+                    statusText = statusText.charAt(0).toUpperCase() + statusText.slice(1);
+                }
+                
+                card.innerHTML = `
+                    <div class="complaint-header">
+                        <span class="complaint-id">${complaint.id}</span>
+                        <span class="complaint-date">${complaint.date}</span>
+                    </div>
+                    <h3 class="complaint-subject">${complaint.subject}</h3>
+                    <p class="complaint-summary">${complaint.summary}</p>
+                    <div class="complaint-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Department:</span>
+                            <span class="meta-value">${complaint.department}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Location:</span>
+                            <span class="meta-value">${complaint.local}</span>
+                        </div>
+                    </div>
+                    <div class="complaint-footer">
+                        <span class="complaint-status ${statusClass}">${statusText}</span>
+                        <button class="view-btn" data-id="${complaint.id}">View Details</button>
+                    </div>
+                `;
+                
+                // Add click event to view button
+                const viewBtn = card.querySelector('.view-btn');
+                viewBtn.addEventListener('click', () => {
+                    viewComplaintDetail(complaint.id);
+                });
+                
+                return card;
+            }
+            
+            function displayPagination() {
+                pagination.innerHTML = '';
+                
+                const totalPages = Math.ceil(filteredComplaints.length / itemsPerPage);
+                
+                if (totalPages <= 1) {
+                    return;
+                }
+                
+                // Previous button
+                addPaginationButton('&laquo;', currentPage > 1 ? currentPage - 1 : 1);
+                
+                // Page buttons
+                for (let i = 1; i <= totalPages; i++) {
+                    addPaginationButton(i, i);
+                }
+                
+                // Next button
+                addPaginationButton('&raquo;', currentPage < totalPages ? currentPage + 1 : totalPages);
+            }
+            
+            function addPaginationButton(text, pageNum) {
+                const button = document.createElement('button');
+                button.innerHTML = text;
+                
+                if (pageNum === currentPage) {
+                    button.classList.add('active');
+                }
+                
+                button.addEventListener('click', () => {
+                    currentPage = pageNum;
+                    displayComplaints();
+                    displayPagination();
+                    window.scrollTo({
+                        top: document.querySelector('.complaints-container').offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                });
+                
+                pagination.appendChild(button);
+            }
+            
+            function viewComplaintDetail(id) {
+                const complaints = JSON.parse(localStorage.getItem('complaints')) || [];
+                const complaint = complaints.find(c => c.id === id);
+                
+                if (!complaint) {
+                    return;
+                }
+                
+                // Update modal title
+                modalTitle.textContent = `Complaint Details - ${complaint.id}`;
+                
+                // Get status for timeline
+                let timelineProgress = 0;
+                switch(complaint.status) {
+                    case 'pending':
+                        timelineProgress = '0%';
+                        break;
+                    case 'inprogress':
+                        timelineProgress = '50%';
+                        break;
+                    case 'resolved':
+                        timelineProgress = '100%';
+                        break;
+                }
+                
+                // Format status text
+                let statusText = complaint.status;
+                if (statusText === 'inprogress') {
+                    statusText = 'In Progress';
+                } else {
+                    statusText = statusText.charAt(0).toUpperCase() + statusText.slice(1);
+                }
+                
+                // Populate modal body
+                modalBody.innerHTML = `
+                    <div class="complaint-detail">
+                        <div class="detail-section">
+                            <h4 class="detail-header">Complaint Information</h4>
+                            <div class="detail-content">
+                                <div class="detail-row">
+                                    <div class="detail-label">Subject</div>
+                                    <div class="detail-value">${complaint.subject}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Department</div>
+                                    <div class="detail-value">${complaint.department}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Submission Date</div>
+                                    <div class="detail-value">${complaint.date}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Status</div>
+                                    <div class="detail-value">${statusText}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Complaint Description</div>
+                                    <div class="detail-value">${complaint.complaint}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4 class="detail-header">Location Information</h4>
+                            <div class="detail-content">
+                                <div class="detail-row">
+                                    <div class="detail-label">Province</div>
+                                    <div class="detail-value">${complaint.province}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">District</div>
+                                    <div class="detail-value">${complaint.district}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Local Level</div>
+                                    <div class="detail-value">${complaint.local}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Ward</div>
+                                    <div class="detail-value">${complaint.ward}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4 class="detail-header">Complainant Information</h4>
+                            <div class="detail-content">
+                                <div class="detail-row">
+                                    <div class="detail-label">Name</div>
+                                    <div class="detail-value">${complaint.name}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Citizenship No.</div>
+                                    <div class="detail-value">${complaint.citizenship}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Contact</div>
+                                    <div class="detail-value">${complaint.contact}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Email</div>
+                                    <div class="detail-value">${complaint.email}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4 class="detail-header">Status Timeline</h4>
+                            <div class="detail-content">
+                                <div class="status-timeline">
+                                    <div class="timeline-line"></div>
+                                    <div class="timeline-progress" style="width: ${timelineProgress}"></div>
+                                    
+                                    <div class="timeline-item">
+                                        <span class="timeline-point active"></span>
+                                        <span class="timeline-label">Submitted</span>
+                                    </div>
+                                    
+                                    <div class="timeline-item">
+                                        <span class="timeline-point ${complaint.status === 'inprogress' || complaint.status === 'resolved' ? 'active' : ''}"></span>
+                                        <span class="timeline-label">In Progress</span>
+                                    </div>
+                                    
+                                    <div class="timeline-item">
+                                        <span class="timeline-point ${complaint.status === 'resolved' ? 'active' : ''}"></span>
+                                        <span class="timeline-label">Resolved</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Show modal
+                modal.style.display = 'block';
+            }
+            
+            function closeModal() {
+                modal.style.display = 'none';
+            }
+            
+            function downloadPdf() {
+                alert('PDF download functionality would be implemented here. This would generate a PDF document of the complaint details.');
+            }
+        });
+    </script>
+</body>
+</html>
